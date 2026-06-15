@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — Разработчик электронных курсов</title>
+<style>
+  :root {
+    --bg: #f4f5fb;
+    --bg2: #eaecf7;
+    --card: #ffffff;
+    --accent: #5046e5;
+    --accent2: #7c3aed;
+    --teal: #0891b2;
+    --text: #1e1b4b;
+    --muted: #6b7280;
+    --border: rgba(80,70,229,0.15);
+    --star-s: #dc2626;
+    --star-t: #d97706;
+    --star-a: #059669;
+    --star-r: #2563eb;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    background:rgba(244,245,251,0.88); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 2rem;
+  }
+  .logo { font-size:1.1rem; font-weight:700; color:var(--accent2); letter-spacing:.5px; }
+  .nav-links { display:flex; gap:1.5rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; transition:color .2s; }
+  .nav-links a:hover { color:var(--accent2); }
+
+  /* HERO */
+  #hero {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:6rem 2rem 4rem;
+    background: radial-gradient(ellipse at 60% 30%, rgba(80,70,229,.1) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(8,145,178,.08) 0%, transparent 50%),
+                var(--bg);
+    position:relative; overflow:hidden;
+  }
+  .hero-inner { max-width:700px; }
+  .hero-badge {
+    display:inline-block; background:rgba(108,99,255,.15); border:1px solid var(--border);
+    color:var(--accent2); font-size:.8rem; padding:.3rem 1rem; border-radius:999px;
+    margin-bottom:1.5rem; letter-spacing:.5px;
+  }
+  #hero h1 { font-size:clamp(2rem,5vw,3.5rem); font-weight:800; line-height:1.15; margin-bottom:1rem; }
+  #hero h1 span { background:linear-gradient(135deg,var(--accent),var(--teal)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  #hero p { color:var(--muted); font-size:1.1rem; margin-bottom:2rem; }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn {
+    padding:.75rem 1.75rem; border-radius:8px; font-size:.95rem; font-weight:600;
+    cursor:pointer; border:none; transition:all .2s; text-decoration:none; display:inline-block;
+  }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-primary:hover { background:#5b54e0; transform:translateY(-2px); box-shadow:0 8px 24px rgba(108,99,255,.4); }
+  .btn-outline { background:transparent; color:var(--accent2); border:1px solid var(--accent2); }
+  .btn-outline:hover { background:rgba(167,139,250,.1); transform:translateY(-2px); }
+  .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); color:var(--muted); font-size:.8rem; animation:bob 2s infinite; }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* SECTIONS */
+  section { padding:5rem 2rem; }
+  .container { max-width:1000px; margin:0 auto; }
+  .section-label { color:var(--accent); font-size:.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:.5rem; }
+  .section-title { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:.5rem; }
+  .section-sub { color:var(--muted); margin-bottom:3rem; }
+  .divider { width:60px; height:3px; background:linear-gradient(90deg,var(--accent),var(--teal)); border-radius:2px; margin:1rem 0 2rem; }
+
+  /* ABOUT */
+  #about { background:var(--bg2); }
+  .about-grid { display:grid; grid-template-columns:200px 1fr; gap:3rem; align-items:start; }
+  .about-photo {
+    width:180px; height:180px; border-radius:50%; object-fit:cover;
+    background:linear-gradient(135deg,var(--accent),var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-size:4rem; color:#fff; flex-shrink:0;
+    border:3px solid var(--border); box-shadow:0 0 30px rgba(108,99,255,.3);
+  }
+  .about-text h3 { font-size:1.5rem; font-weight:800; margin-bottom:.25rem; }
+  .about-role { color:var(--accent2); font-size:.95rem; margin-bottom:1rem; }
+  .about-text p { color:var(--muted); margin-bottom:1.25rem; }
+  .skills { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; }
+  .skill-tag {
+    background:rgba(108,99,255,.12); border:1px solid var(--border);
+    color:var(--accent2); font-size:.78rem; padding:.3rem .8rem; border-radius:999px;
+  }
+  .stats { display:flex; gap:2rem; margin-bottom:1.5rem; }
+  .stat-num { font-size:1.6rem; font-weight:800; color:var(--accent2); }
+  .stat-label { color:var(--muted); font-size:.8rem; }
+
+  /* PROJECTS */
+  #projects { background:var(--bg); }
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1.5rem; }
+  .project-card {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    overflow:hidden; cursor:pointer; transition:all .25s;
+    box-shadow: 0 2px 8px rgba(80,70,229,.07);
+  }
+  .project-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(80,70,229,.15); border-color:var(--accent); }
+  .card-thumb {
+    height:160px; background:linear-gradient(135deg,var(--accent),var(--teal));
+    display:flex; align-items:center; justify-content:center; font-size:3rem;
+    position:relative; overflow:hidden;
+  }
+  .card-thumb .card-overlay {
+    position:absolute; inset:0; background:rgba(0,0,0,.4);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .2s;
+  }
+  .project-card:hover .card-overlay { opacity:1; }
+  .play-icon { width:48px; height:48px; background:rgba(255,255,255,.9); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+  .card-body { padding:1.25rem; }
+  .card-category { color:var(--accent2); font-size:.75rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:.5rem; }
+  .card-title { font-size:1rem; font-weight:700; margin-bottom:.5rem; }
+  .card-desc { color:var(--muted); font-size:.85rem; line-height:1.5; margin-bottom:1rem; }
+  .card-tags { display:flex; gap:.4rem; flex-wrap:wrap; }
+  .card-tag { background:rgba(108,99,255,.1); color:var(--muted); font-size:.72rem; padding:.2rem .6rem; border-radius:4px; }
+  .card-footer { padding:.75rem 1.25rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .card-link { color:var(--accent2); font-size:.82rem; font-weight:600; }
+  .star-chips { display:flex; gap:.3rem; }
+  .chip { width:8px; height:8px; border-radius:50%; }
+
+  /* MODAL */
+  .modal-overlay {
+    display:none; position:fixed; inset:0; z-index:200;
+    background:rgba(0,0,0,.75); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center; padding:1rem;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    max-width:700px; width:100%; max-height:90vh; overflow-y:auto;
+    animation:slideUp .3s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .modal-header { padding:1.5rem 1.5rem 0; display:flex; justify-content:space-between; align-items:start; }
+  .modal-close { background:rgba(255,255,255,.08); border:none; color:var(--text); width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+  .modal-close:hover { background:rgba(255,255,255,.15); }
+  .modal-body { padding:1.5rem; }
+  .modal-media { border-radius:10px; overflow:hidden; margin-bottom:1.5rem; background:#0a0c18; }
+  .modal-media img { width:100%; display:block; }
+  .modal-media video { width:100%; display:block; }
+  .slider { position:relative; }
+  .slides { display:flex; overflow:hidden; border-radius:10px; }
+  .slide { min-width:100%; transition:transform .4s ease; }
+  .slide img { width:100%; display:block; border-radius:10px; }
+  .slide-placeholder {
+    width:100%; aspect-ratio:16/9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,rgba(108,99,255,.2),rgba(34,211,238,.1));
+    font-size:2rem; color:var(--muted); gap:.5rem;
+  }
+  .slide-placeholder span { font-size:.85rem; }
+  .slider-nav { display:flex; justify-content:center; gap:.5rem; margin-top:.75rem; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--muted); border:none; cursor:pointer; transition:background .2s; }
+  .dot.active { background:var(--accent2); }
+  .star-blocks { display:grid; gap:1rem; margin-bottom:1.5rem; }
+  .star-block {
+    border-radius:10px; padding:1rem 1.25rem;
+    border-left:3px solid;
+  }
+  .star-block.s { background:rgba(248,113,113,.07); border-color:var(--star-s); }
+  .star-block.t { background:rgba(251,191,36,.07); border-color:var(--star-t); }
+  .star-block.a { background:rgba(52,211,153,.07); border-color:var(--star-a); }
+  .star-block.r { background:rgba(96,165,250,.07); border-color:var(--star-r); }
+  .star-label { font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:.35rem; }
+  .star-block.s .star-label { color:var(--star-s); }
+  .star-block.t .star-label { color:var(--star-t); }
+  .star-block.a .star-label { color:var(--star-a); }
+  .star-block.r .star-label { color:var(--star-r); }
+  .star-block p { color:var(--muted); font-size:.9rem; }
+
+  /* CONTACT */
+  #contact { background:var(--bg2); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+  .contact-cta h3 { font-size:1.5rem; font-weight:800; margin-bottom:.75rem; }
+  .contact-cta p { color:var(--muted); margin-bottom:1.5rem; }
+  .contact-links { display:flex; flex-direction:column; gap:.75rem; }
+  .contact-link {
+    display:flex; align-items:center; gap:.75rem;
+    color:var(--muted); text-decoration:none; font-size:.9rem; transition:color .2s;
+  }
+  .contact-link:hover { color:var(--accent2); }
+  .contact-icon { width:36px; height:36px; background:rgba(108,99,255,.12); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+  .socials { display:flex; gap:.75rem; margin-top:1.5rem; }
+  .social-btn {
+    width:40px; height:40px; border-radius:8px;
+    background:rgba(108,99,255,.12); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+    color:var(--muted); text-decoration:none; transition:all .2s;
+  }
+  .social-btn:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .contact-form { display:flex; flex-direction:column; gap:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:.35rem; }
+  .form-group label { font-size:.82rem; color:var(--muted); font-weight:600; }
+  .form-group input, .form-group textarea {
+    background:rgba(255,255,255,.04); border:1px solid var(--border);
+    border-radius:8px; padding:.75rem 1rem; color:var(--text); font-size:.9rem;
+    outline:none; transition:border .2s; font-family:inherit; resize:vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--accent); }
+  .form-group textarea { min-height:110px; }
+
+  /* FOOTER */
+  footer {
+    background:var(--bg); border-top:1px solid var(--border);
+    text-align:center; padding:2rem; color:var(--muted); font-size:.82rem;
+  }
+
+  @media(max-width:650px) {
+    .about-grid { grid-template-columns:1fr; }
+    .about-photo { margin:0 auto; }
+    .contact-grid { grid-template-columns:1fr; }
+    .stats { gap:1rem; }
+    nav { padding:.75rem 1rem; }
+    .nav-links { gap:.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">📚 e-Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Разработчик электронных курсов</div>
+    <h1>Создаю курсы,<br>которые <span>реально работают</span></h1>
+    <p>Проектирую обучающий опыт, который меняет поведение — не просто передаёт информацию.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">Смотреть проекты</a>
+      <a href="#contact" class="btn btn-outline">Связаться</a>
+    </div>
+  </div>
+  <div class="scroll-hint">▼ прокрутите вниз</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Обо мне</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-photo">👤</div>
+      <div class="about-text">
+        <h3>Анна Иванова</h3>
+        <div class="about-role">Instructional Designer · E-Learning Developer</div>
+        <p>Более 7 лет проектирую и разрабатываю электронные курсы для корпоративного обучения: от анализа потребностей до финального тестирования и внедрения. Работала с командами в сфере банкинга, ретейла, IT и производства.</p>
+        <p>Верю, что хороший курс — это не красивые слайды, а точно спроектированный путь к изменению поведения сотрудника.</p>
+        <div class="stats">
+          <div><div class="stat-num">50+</div><div class="stat-label">курсов создано</div></div>
+          <div><div class="stat-num">7 лет</div><div class="stat-label">опыта</div></div>
+          <div><div class="stat-num">12</div><div class="stat-label">клиентов</div></div>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Articulate Storyline</span>
+          <span class="skill-tag">iSpring Suite</span>
+          <span class="skill-tag">Rise 360</span>
+          <span class="skill-tag">Moodle / TalentLMS</span>
+          <span class="skill-tag">Adobe Captivate</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Camtasia</span>
+          <span class="skill-tag">ADDIE / SAM</span>
+          <span class="skill-tag">xAPI / SCORM</span>
+        </div>
+        <a href="#" class="btn btn-outline" style="font-size:.85rem;padding:.6rem 1.25rem">📄 Скачать резюме</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Проекты</div>
+    <div class="section-title">Разработанные курсы</div>
+    <p class="section-sub">Нажмите на карточку, чтобы увидеть детали проекта по методологии STAR</p>
+    <div class="divider"></div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Контакты</div>
+    <div class="section-title">Давайте работать вместе</div>
+    <p class="section-sub">Есть проект — напишите мне. Отвечаю в течение 24 часов.</p>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-cta">
+        <h3>Готовы обсудить<br>ваш проект? 🚀</h3>
+        <p>Если вам нужен эффективный курс, который реально влияет на результаты — напишите. Расскажите о задаче, и я предложу решение.</p>
+        <div class="contact-links">
+          <a href="mailto:anna@example.com" class="contact-link"><span class="contact-icon">✉️</span>anna@example.com</a>
+          <a href="https://t.me/username" class="contact-link"><span class="contact-icon">💬</span>@username в Telegram</a>
+          <a href="tel:+79001234567" class="contact-link"><span class="contact-icon">📞</span>+7 900 123-45-67</a>
+          <a href="#" class="contact-link"><span class="contact-icon">🌐</span>Портфолио на Behance</a>
+        </div>
+        <div class="socials">
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+          <a href="#" class="social-btn" title="Telegram">✈</a>
+          <a href="#" class="social-btn" title="Behance">𝐁</a>
+          <a href="#" class="social-btn" title="VK">вк</a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" placeholder="Иван Петров">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="ivan@company.ru">
+          </div>
+          <div class="form-group">
+            <label>Расскажите о проекте</label>
+            <textarea placeholder="Нам нужен курс по онбордингу для 200 новых сотрудников..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="sendForm()">Отправить сообщение →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Анна Иванова · Разработчик электронных курсов · Сделано с ❤️ и педагогическим дизайном</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="card-category" id="mCategory"></div>
+        <h2 id="mTitle" style="font-size:1.2rem;font-weight:800;margin-top:.25rem"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-media" id="mMedia"></div>
+      <div class="star-blocks" id="mStar"></div>
+      <div class="card-tags" id="mTags"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {
+    emoji:"🏦",
+    gradient:"linear-gradient(135deg,#4f46e5,#7c3aed)",
+    category:"Банковский сектор",
+    title:"Курс по противодействию мошенничеству",
+    desc:"Обязательный compliance-курс для 3 000 сотрудников банка. Интерактивные сценарии вместо лекционного текста.",
+    tags:["Storyline 360","SCORM","Сценарный подход"],
+    media:{ type:"slides", slides:[
+      {emoji:"🏦",label:"Главный экран курса"},
+      {emoji:"🎭",label:"Сценарий-симуляция"},
+      {emoji:"📊",label:"Интерактивная инфографика"},
+      {emoji:"✅",label:"Финальный тест"},
+    ]},
+    star:{
+      s:"Банк столкнулся с ростом случаев социальной инженерии: сотрудники фронт-офиса не умели распознавать манипуляции клиентов-мошенников.",
+      t:"Создать обязательный курс, который изменит поведение сотрудников — не просто передаст знания, а сформирует навык.",
+      a:"Разработала 5 разветвлённых видеосценариев на основе реальных кейсов. Каждый сценарий — диалог с последствиями выбора. Добавила визуальные подсказки и мини-тест после каждого блока.",
+      r:"98% прохождение за 2 недели. Количество инцидентов снизилось на 34% в течение квартала после обучения. Курс внедрён в 12 филиалах.",
+    }
+  },
+  {
+    emoji:"🛒",
+    gradient:"linear-gradient(135deg,#0891b2,#0e7490)",
+    category:"Ретейл / Онбординг",
+    title:"Онбординг для новых сотрудников магазина",
+    desc:"Адаптационный курс для торгового персонала: от стандартов обслуживания до работы с кассой.",
+    tags:["iSpring Suite","Видео","Геймификация"],
+    media:{ type:"slides", slides:[
+      {emoji:"👋",label:"Добро пожаловать в команду"},
+      {emoji:"📋",label:"Стандарты обслуживания"},
+      {emoji:"💳",label:"Работа с кассовым ПО"},
+      {emoji:"🏆",label:"Бейджи и прогресс"},
+    ]},
+    star:{
+      s:"Высокая текучесть персонала создавала постоянную нагрузку на старших сотрудников, которые тратили 3–5 дней на введение новичков.",
+      t:"Разработать самостоятельный курс, который позволит новому сотруднику выйти на рабочие показатели за 1 день без участия наставника.",
+      a:"Записала серию коротких видео (2–4 мин) с реальными сотрудниками. Добавила интерактивные тренажёры по кассовым операциям и геймифицированный прогресс с бейджами.",
+      r:"Время введения в должность сократилось с 3 дней до 6 часов. NPS новых сотрудников по онбордингу вырос с 52 до 81. Экономия 40 часов в месяц для наставников.",
+    }
+  },
+  {
+    emoji:"💻",
+    gradient:"linear-gradient(135deg,#059669,#047857)",
+    category:"IT-компания / Продукт",
+    title:"Обучение работе с CRM-системой",
+    desc:"Практический курс-тренажёр для менеджеров по продажам: освоение нового CRM без отрыва от работы.",
+    tags:["Adobe Captivate","Симуляция ПО","xAPI"],
+    media:{ type:"slides", slides:[
+      {emoji:"🗂️",label:"Обзор интерфейса CRM"},
+      {emoji:"🖱️",label:"Тренажёр: создание сделки"},
+      {emoji:"📈",label:"Отчётность в системе"},
+      {emoji:"🔄",label:"Типичные ошибки — разбор"},
+    ]},
+    star:{
+      s:"Компания перешла на новую CRM — менеджеры саботировали систему, заполняли данные некорректно, IT-служба захлёбывалась в тикетах.",
+      t:"Обучить 80 менеджеров работе в новой CRM за 1 неделю с минимальным отрывом от продаж.",
+      a:"Создала кликабельный тренажёр с точной симуляцией интерфейса CRM. Разработала 12 практических заданий по реальным рабочим сценариям. Интегрировала xAPI для отслеживания конкретных действий.",
+      r:"80 менеджеров обучены за 5 дней. Ошибки при заполнении сделок снизились на 67%. Обращения в IT сократились вдвое уже в первый месяц.",
+    }
+  },
+  {
+    emoji:"🏭",
+    gradient:"linear-gradient(135deg,#b45309,#92400e)",
+    category:"Производство / Охрана труда",
+    title:"Курс по промышленной безопасности",
+    desc:"Обязательный курс для рабочего персонала завода. Сценарии с последствиями нарушений.",
+    tags:["Rise 360","Видео 360°","SCORM"],
+    media:{ type:"slides", slides:[
+      {emoji:"⛑️",label:"Инструктаж по СИЗ"},
+      {emoji:"⚠️",label:"Сценарий: опасная ситуация"},
+      {emoji:"🔥",label:"Действия при аварии"},
+      {emoji:"📝",label:"Проверочный тест"},
+    ]},
+    star:{
+      s:"На заводе участились нарушения техники безопасности — несмотря на регулярные инструктажи в формате лекций, которые сотрудники воспринимали формально.",
+      t:"Создать курс, который сформирует устойчивую привычку соблюдать правила ТБ, а не просто пройти проверку знаний.",
+      a:"Разработала иммерсивные сценарии с видео 360° и разветвлёнными последствиями выбора. Добавила геймифицированную проверку знаний с «жизнями».",
+      r:"Курс прошли 100% сотрудников (впервые за 3 года). Нарушения ТБ сократились на 51% за 6 месяцев. Курс признан лучшей практикой в отрасли на конференции HR.",
+    }
+  },
+  {
+    emoji:"🎓",
+    gradient:"linear-gradient(135deg,#7c3aed,#a21caf)",
+    category:"Образование / Soft Skills",
+    title:"Курс «Навыки обратной связи»",
+    desc:"Онлайн-курс для руководителей среднего звена по культуре конструктивной обратной связи.",
+    tags:["Storyline 360","Видео","Рефлексия"],
+    media:{ type:"slides", slides:[
+      {emoji:"💬",label:"Модель SBI: объяснение"},
+      {emoji:"🎭",label:"Разыгрываем ситуацию"},
+      {emoji:"📖",label:"Практика с рефлексией"},
+      {emoji:"🌟",label:"Итоговый проект"},
+    ]},
+    star:{
+      s:"По результатам опроса eNPS 68% сотрудников отмечали, что обратная связь от руководителей демотивирует или отсутствует.",
+      t:"Сформировать навык конструктивной обратной связи у 45 руководителей и измерить изменение в восприятии сотрудников.",
+      a:"Разработала 4-модульный курс с видеосценариями, практикой по модели SBI и итоговым проектом — планом разговора 1-on-1. Добавила пре/пост-опрос.",
+      r:"Через 3 месяца повторный eNPS по теме обратной связи вырос на 22 пункта. 89% участников применяли модель SBI в реальных встречах (по данным самоотчётов).",
+    }
+  },
+  {
+    emoji:"🧪",
+    gradient:"linear-gradient(135deg,#0f766e,#0891b2)",
+    category:"Фармацевтика / Продукт",
+    title:"Тренинг по новому препарату",
+    desc:"Сертификационный курс для медицинских представителей по выведению нового лекарства на рынок.",
+    tags:["iSpring","Тест","Сертификат"],
+    media:{ type:"slides", slides:[
+      {emoji:"💊",label:"Механизм действия"},
+      {emoji:"📋",label:"Клинические данные"},
+      {emoji:"🗣️",label:"Тренировка презентации"},
+      {emoji:"🏅",label:"Выдача сертификата"},
+    ]},
+    star:{
+      s:"Медицинские представители должны были начать визиты к врачам через 3 недели после регистрации препарата, не имея никакой подготовки.",
+      t:"Разработать сертификационный курс и обучить 120 МП за 2 недели до начала промо-кампании.",
+      a:"Создала модульный курс: фармакология, клинические исследования, сценарии переговоров с врачами. Итоговый сертификационный тест с порогом 85%.",
+      r:"120 МП сертифицированы за 10 дней. 94% сдали тест с первой попытки. По словам региональных менеджеров, это лучший лонч-тренинг за последние 5 лет.",
+    }
+  }
+];
+
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = projects.map((p,i) => `
+    <div class="project-card" onclick="openModal(${i})">
+      <div class="card-thumb" style="background:${p.gradient}">
+        <span style="font-size:3rem">${p.emoji}</span>
+        <div class="card-overlay"><div class="play-icon">▶</div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${p.category}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-tags">${p.tags.map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-link">Подробнее →</span>
+        <div class="star-chips">
+          <div class="chip" style="background:var(--star-s)" title="Ситуация"></div>
+          <div class="chip" style="background:var(--star-t)" title="Задача"></div>
+          <div class="chip" style="background:var(--star-a)" title="Действия"></div>
+          <div class="chip" style="background:var(--star-r)" title="Результат"></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+let currentSlide = 0;
+
+function openModal(i) {
+  const p = projects[i];
+  document.getElementById('mCategory').textContent = p.category;
+  document.getElementById('mTitle').textContent = p.title;
+
+  // Media
+  const mediaEl = document.getElementById('mMedia');
+  if(p.media.type === 'slides') {
+    currentSlide = 0;
+    mediaEl.innerHTML = `
+      <div class="slider">
+        <div class="slides" id="slides">
+          ${p.media.slides.map(s=>`
+            <div class="slide">
+              <div class="slide-placeholder">
+                <span>${s.emoji}</span>
+                <span>${s.label}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="slider-nav" id="dots">
+          ${p.media.slides.map((_,di)=>`<button class="dot ${di===0?'active':''}" onclick="goSlide(${di})"></button>`).join('')}
+        </div>
+      </div>
+    `;
+  } else if(p.media.type === 'video') {
+    mediaEl.innerHTML = `<div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0a0c18;color:var(--muted);font-size:2rem">🎬<br><span style="font-size:.85rem">Видео-превью</span></div>`;
+  }
+
+  // STAR
+  const starEl = document.getElementById('mStar');
+  const labels = ['Ситуация','Задача','Действия','Результат'];
+  const cls = ['s','t','a','r'];
+  const keys = ['s','t','a','r'];
+  starEl.innerHTML = keys.map((k,idx)=>`
+    <div class="star-block ${cls[idx]}">
+      <div class="star-label">⬤ ${labels[idx]}</div>
+      <p>${p.star[k]}</p>
+    </div>
+  `).join('');
+
+  // Tags
+  document.getElementById('mTags').innerHTML = p.tags.map(t=>`<span class="card-tag">${t}</span>`).join('');
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function goSlide(idx) {
+  currentSlide = idx;
+  const slides = document.getElementById('slides');
+  if(!slides) return;
+  slides.style.transform = `translateX(-${idx*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+}
+
+function closeModal(e) { if(e.target===document.getElementById('modalOverlay')) closeModalDirect(); }
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function sendForm() {
+  alert('Спасибо! Сообщение отправлено. Отвечу в течение 24 часов 🙌');
+}
+
+renderProjects();
+</script>
+</body>
+</html>
